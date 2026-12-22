@@ -4,6 +4,7 @@ import * as OmegaSDK from '@future-agi/omega-sdk';
 import * as OmegaMemory from '@future-agi/omega-memory';
 
 const app = express();
+app.disable('x-powered-by');
 
 app.use(express.json());
 
