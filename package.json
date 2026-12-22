@@ -6,6 +6,8 @@
   "scripts": {
     "test": "node --test tests/**/*.test.js",
     "scout": "node -e 'import(\"./src/cli/scout.js\").then(m => m.run())'",
+    "planner": "node -e 'import(\"./src/cli/planner.js\").then(m => m.run())'",
+    "pipeline": "node -e 'import(\"./src/cli/pipeline.js\").then(m => m.run())'",
     "start": "node src/index.js",
     "dev": "node --watch src/index.js"
   },

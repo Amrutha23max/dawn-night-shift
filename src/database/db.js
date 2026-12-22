@@ -34,6 +34,18 @@ db.exec(`
     status TEXT,
     timestamp DATETIME DEFAULT CURRENT_TIMESTAMP
   );
+
+  CREATE TABLE IF NOT EXISTS maintenance_plans (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    scout_run_id TEXT,
+    issue_key TEXT,
+    decision TEXT,
+    reasoning TEXT,
+    suggested_fix TEXT,
+    priority TEXT,
+    requires_human_approval INTEGER,
+    timestamp DATETIME DEFAULT CURRENT_TIMESTAMP
+  );
 `);
 
 export default db;

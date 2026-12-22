@@ -24,6 +24,16 @@ app.get('/api/activity', (req, res) => {
   res.json(rows);
 });
 
+app.get('/api/planner/status', (req, res) => {
+  const row = db.prepare('SELECT * FROM maintenance_plans ORDER BY timestamp DESC LIMIT 1').get();
+  res.json(row || {});
+});
+
+app.get('/api/plans', (req, res) => {
+  const rows = db.prepare('SELECT * FROM maintenance_plans').all();
+  res.json(rows);
+});
+
 app.get('/api/health', (req, res) => {
   res.json({
     name: 'dawn-night-shift',
